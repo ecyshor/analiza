@@ -166,10 +166,10 @@ export function InstallGuide({ tenantId }: { tenantId?: string }) {
             tabIndex={active === i ? 0 : -1}
             onClick={() => setActive(i)}
             className={clsx(
-              'rounded-lg border px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60',
+              'rounded-lg border px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/60',
               active === i
-                ? 'border-violet-500/50 bg-violet-500/15 text-violet-200'
-                : 'border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-slate-200'
+                ? 'border-accent-500/50 bg-accent-500/15 text-accent-300'
+                : 'border-white/10 bg-white/5 text-neutral-400 hover:bg-white/10 hover:text-neutral-200'
             )}
           >
             {platform.name}
@@ -185,7 +185,7 @@ export function InstallGuide({ tenantId }: { tenantId?: string }) {
           hidden={active !== i}
           className="mt-4 space-y-4"
         >
-          <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-300 marker:text-slate-500">
+          <ol className="list-decimal space-y-2 pl-5 text-sm text-neutral-300 marker:text-neutral-500">
             {platform.steps.map((step, j) => (
               <li key={j}>{step}</li>
             ))}

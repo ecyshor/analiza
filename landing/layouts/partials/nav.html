@@ -2,12 +2,13 @@
 <nav class="navbar">
     <div class="container navbar-container">
         <a href="{{ "/" | relURL }}" class="brand">
-            {{ if .Site.Params.navbar.logoImage }}
-            <img src="{{ printf "/images/%s" .Site.Params.navbar.logoImage | relURL }}" alt="Analiza logo" width="40" height="40" class="logo-img">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="brand-mark">
+                <rect width="32" height="32" rx="8" fill="#2342B8" />
+                <rect x="7" y="17" width="4" height="8" rx="1" fill="white" />
+                <rect x="14" y="12" width="4" height="13" rx="1" fill="white" />
+                <rect x="21" y="7" width="4" height="18" rx="1" fill="white" />
+            </svg>
             <span class="brand-name">{{ .Site.Params.navbar.logoText }}</span>
-            {{ else }}
-            {{ .Site.Params.navbar.logoText }}
-            {{ end }}
         </a>
         <div class="nav-links">
             <a href="{{ $home }}#dashboard" class="nav-link nav-anchor" data-analiza-click="nav-live-demo">Live demo</a>

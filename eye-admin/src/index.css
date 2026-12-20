@@ -1,7 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-accent-300: #b4c2f5;
+  --color-accent-400: #8fa3f0;
+  --color-accent-500: #3355d6;
+  --color-accent-600: #2947bc;
 }
 
 :root {
@@ -9,8 +15,8 @@
 }
 
 body {
-  background-color: #020617; /* slate-950 */
-  color: #f1f5f9; /* slate-100 */
-  font-family: 'Outfit', system-ui, sans-serif;
+  background-color: #141415;
+  color: #ededed;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
