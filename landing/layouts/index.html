@@ -1,42 +1,34 @@
 {{ define "main" }}
 
-<!-- Background Glow Elements -->
-<div class="bg-glows" aria-hidden="true">
-    <div class="bg-glow top-glow"></div>
-    <div class="bg-glow bottom-glow"></div>
-</div>
-
 <!-- Navbar -->
 {{ partial "nav.html" . }}
 
 <main>
     <!-- Hero Section -->
     <section class="hero">
-        <div class="container hero-content">
-            <span class="badge">{{ .Site.Params.hero.badge }}</span>
-            <h1 class="hero-title">{{ .Site.Params.hero.title }}</h1>
-            <p class="hero-subtitle">{{ .Site.Params.hero.subtitle }}</p>
-            <div class="hero-cta-group">
-                <a href="{{ .Site.Params.hero.cta_primary.url }}" class="btn btn-primary" data-analiza-click="hero-signup">{{ .Site.Params.hero.cta_primary.text }}</a>
-                <a href="{{ .Site.Params.hero.cta_secondary.url }}" class="btn btn-outline" data-analiza-click="hero-source" target="_blank" rel="noopener noreferrer">{{ .Site.Params.hero.cta_secondary.text }}</a>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">{{ .Site.Params.hero.title }}</h1>
+                <p class="hero-subtitle">{{ .Site.Params.hero.subtitle }}</p>
+                <div class="hero-cta-group">
+                    <a href="{{ .Site.Params.hero.cta_primary.url }}" class="btn btn-primary" data-analiza-click="hero-signup">{{ .Site.Params.hero.cta_primary.text }}</a>
+                    <a href="{{ .Site.Params.hero.cta_secondary.url }}" class="btn btn-outline" data-analiza-click="hero-source" target="_blank" rel="noopener noreferrer">{{ .Site.Params.hero.cta_secondary.text }}</a>
+                </div>
+                {{ with .Site.Params.hero.note }}<p class="hero-note">{{ . }}</p>{{ end }}
             </div>
-            {{ with .Site.Params.hero.note }}<p class="hero-note">{{ . }}</p>{{ end }}
         </div>
     </section>
 
     <!-- Dashboard Preview (Iframe) -->
     <section class="dashboard" id="dashboard">
         <div class="container">
-            <div class="section-heading text-center">
+            <div class="dashboard-caption">
                 <h2>{{ .Site.Params.dashboard.title }}</h2>
                 <p>{{ .Site.Params.dashboard.subtitle }}</p>
             </div>
-            
+
             <div class="browser-mockup">
                 <div class="browser-header">
-                    <span class="dot red"></span>
-                    <span class="dot yellow"></span>
-                    <span class="dot green"></span>
                     <div class="browser-address">analiza.dev/dashboard</div>
                 </div>
                 <div class="iframe-wrapper">
@@ -48,7 +40,7 @@
                     <iframe
                         id="analytics-dashboard"
                         title="Analiza live demo analytics dashboard"
-                        src="https://metabase.analiza.dev/public/dashboard/b206e5af-2c29-4486-aa96-0d269d5096c8#theme=night&bordered=false&titled=false&background=false"
+                        src="https://metabase.analiza.dev/public/dashboard/b206e5af-2c29-4486-aa96-0d269d5096c8#bordered=false&titled=false&background=false"
                         loading="lazy"
                         allowtransparency
                     ></iframe>
@@ -63,7 +55,7 @@
     <!-- Install Section -->
     <section class="install" id="install">
         <div class="container">
-            <div class="section-heading text-center">
+            <div class="section-heading">
                 <h2>{{ .Site.Params.install.title }}</h2>
                 <p>{{ .Site.Params.install.subtitle }}</p>
             </div>
@@ -79,31 +71,32 @@
     <!-- Features Section -->
     <section class="features" id="features">
         <div class="container">
-            <div class="section-heading text-center">
+            <div class="section-heading">
                 <h2>{{ .Site.Params.features.title }}</h2>
                 <p>{{ .Site.Params.features.subtitle }}</p>
             </div>
-            
+
             <div class="features-grid">
                 {{ range .Site.Params.features.items }}
-                <div class="feature-card">
-                    <div class="feature-icon-wrapper">
-                        <!-- We will use simple SVGs based on icon names -->
-                        {{ if eq .icon "cookie" }}
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path><path d="M8.5 8.5v.01"></path><path d="M16 12.5v.01"></path><path d="M12 16v.01"></path><path d="M11 11v.01"></path></svg>
-                        {{ else if eq .icon "shield" }}
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                        {{ else if eq .icon "zap" }}
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                        {{ else if eq .icon "code" }}
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                        {{ else if eq .icon "download" }}
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                        {{ else if eq .icon "server" }}
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                        {{ end }}
-                    </div>
-                    <h3 class="feature-title">{{ .title }}</h3>
+                <div class="feature-item">
+                    <h3 class="feature-title">
+                        <span class="feature-icon" aria-hidden="true">
+                            {{ if eq .icon "cookie" }}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path><path d="M8.5 8.5v.01"></path><path d="M16 12.5v.01"></path><path d="M12 16v.01"></path><path d="M11 11v.01"></path></svg>
+                            {{ else if eq .icon "shield" }}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            {{ else if eq .icon "zap" }}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            {{ else if eq .icon "code" }}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            {{ else if eq .icon "download" }}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            {{ else if eq .icon "server" }}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                            {{ end }}
+                        </span>
+                        {{ .title }}
+                    </h3>
                     <p class="feature-desc">{{ .description }}</p>
                 </div>
                 {{ end }}
@@ -114,11 +107,11 @@
     <!-- Pricing Section -->
     <section class="pricing" id="pricing">
         <div class="container">
-            <div class="section-heading text-center">
+            <div class="section-heading">
                 <h2>{{ .Site.Params.pricing.title }}</h2>
                 <p>{{ .Site.Params.pricing.subtitle }}</p>
             </div>
-            
+
             <div class="pricing-grid">
                 {{ range .Site.Params.pricing.plans }}
                 <div class="pricing-card {{ if .highlight }}highlighted{{ end }}">
@@ -130,7 +123,7 @@
                     <ul class="pricing-features">
                         {{ range .features }}
                         <li>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="check-icon"><polyline points="20 6 9 17 4 12"></polyline></svg>
                             {{ . }}
                         </li>
                         {{ end }}
@@ -145,7 +138,7 @@
     <!-- FAQ Section -->
     <section class="faq" id="faq">
         <div class="container">
-            <div class="section-heading text-center">
+            <div class="section-heading">
                 <h2>{{ .Site.Params.faq.title }}</h2>
                 <p>{{ .Site.Params.faq.subtitle }}</p>
             </div>

@@ -21,9 +21,9 @@ export function Layout() {
   )
 
   return (
-    <div className="flex h-screen flex-col md:flex-row bg-slate-950 text-slate-100">
+    <div className="flex h-screen flex-col md:flex-row bg-[#141415] text-neutral-100">
       {/* Sidebar (md and up) */}
-      <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-white/10 bg-slate-900/40">
+      <aside className="hidden md:flex w-64 shrink-0 flex-col border-r border-white/10 bg-[#0F0F10]">
         <div className="flex h-16 items-center px-5 border-b border-white/10">
           <Logo />
         </div>
@@ -44,36 +44,36 @@ export function Layout() {
                 className="h-9 w-9 rounded-full ring-1 ring-white/10"
               />
             ) : (
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-500/20 text-sm font-semibold text-violet-300 ring-1 ring-white/10">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-500/20 text-sm font-semibold text-accent-300 ring-1 ring-white/10">
                 {(user?.name || user?.email || '?').charAt(0).toUpperCase()}
               </div>
             )}
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-slate-100">{user?.name}</p>
-              <p className="truncate text-xs text-slate-500">{user?.email}</p>
+              <p className="truncate text-sm font-medium text-neutral-100">{user?.name}</p>
+              <p className="truncate text-xs text-neutral-500">{user?.email}</p>
             </div>
           </div>
           <a
             href={SUPPORT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-400 transition-colors hover:bg-white/5 hover:text-slate-100"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-neutral-400 transition-colors hover:bg-white/5 hover:text-neutral-100"
           >
             <LifeBuoy size={16} />
             Support
           </a>
           <button
             onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-400 transition-colors hover:bg-red-500/10 hover:text-red-400"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-neutral-400 transition-colors hover:bg-red-500/10 hover:text-red-400"
           >
             <LogOut size={16} />
-            Sign Out
+            Sign out
           </button>
         </div>
       </aside>
 
       {/* Mobile top bar (safe-area padding is a no-op with the opaque status bar, kept for viewport-fit=cover browsers) */}
-      <div className="flex min-h-14 shrink-0 items-center justify-between gap-2 px-4 pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-2 border-b border-white/10 bg-slate-900/40 md:hidden">
+      <div className="flex min-h-14 shrink-0 items-center justify-between gap-2 px-4 pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-2 border-b border-white/10 bg-[#0F0F10] md:hidden">
         <Logo className="shrink-0" />
         <div className="flex min-w-0 items-center gap-1">
           <MobileNavLink to="/" end icon={<LayoutDashboard size={16} />} label="Dashboard" />
@@ -87,14 +87,14 @@ export function Layout() {
             rel="noopener noreferrer"
             aria-label="Support"
             title="Support"
-            className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white/5 hover:text-slate-100"
+            className="rounded-lg p-2 text-neutral-400 transition-colors hover:bg-white/5 hover:text-neutral-100"
           >
             <LifeBuoy size={16} />
           </a>
           <button
             onClick={() => logout({ logoutParams: { returnTo: window.location.origin } })}
             aria-label="Sign out"
-            className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-red-500/10 hover:text-red-400"
+            className="rounded-lg p-2 text-neutral-400 transition-colors hover:bg-red-500/10 hover:text-red-400"
           >
             <LogOut size={16} />
           </button>
@@ -118,16 +118,16 @@ function SidebarLink({ to, icon, label, end }: { to: string; icon: ReactNode; la
       end={end}
       className={({ isActive }) =>
         clsx(
-          'relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+          'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
           isActive
-            ? 'bg-violet-500/10 text-white before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-0.5 before:rounded-full before:bg-violet-500 before:content-[""]'
-            : 'text-slate-400 hover:bg-white/5 hover:text-slate-100'
+            ? 'bg-white/[0.06] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+            : 'text-neutral-400 hover:bg-white/5 hover:text-neutral-100'
         )
       }
     >
       {({ isActive }) => (
         <>
-          <span className={clsx('flex-shrink-0', isActive ? 'text-violet-400' : 'text-slate-500')}>
+          <span className={clsx('flex-shrink-0', isActive ? 'text-accent-400' : 'text-neutral-500')}>
             {icon}
           </span>
           {label}
@@ -148,14 +148,14 @@ function MobileNavLink({ to, icon, label, end }: { to: string; icon: ReactNode; 
         clsx(
           'flex items-center gap-1.5 rounded-lg p-2 sm:px-2.5 sm:py-1.5 text-xs font-medium transition-colors',
           isActive
-            ? 'bg-violet-500/10 text-white'
-            : 'text-slate-400 hover:bg-white/5 hover:text-slate-100'
+            ? 'bg-white/[0.06] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
+            : 'text-neutral-400 hover:bg-white/5 hover:text-neutral-100'
         )
       }
     >
       {({ isActive }) => (
         <>
-          <span className={isActive ? 'text-violet-400' : 'text-slate-500'}>{icon}</span>
+          <span className={isActive ? 'text-accent-400' : 'text-neutral-500'}>{icon}</span>
           {/* Icon-only on phones: logo + three labels + actions overflow a 390px viewport */}
           <span className="hidden sm:inline">{label}</span>
         </>

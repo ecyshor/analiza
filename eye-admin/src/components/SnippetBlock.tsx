@@ -25,13 +25,13 @@ export function SnippetBlock({
   }
 
   return (
-    <div className="relative min-w-0 max-w-full rounded-lg border border-white/10 bg-slate-950 p-4 font-mono text-sm text-slate-200">
-      <p className="mb-2 pr-24 text-xs text-slate-500">{label}</p>
+    <div className="relative min-w-0 max-w-full rounded-lg border border-white/10 bg-[#141415] p-4 font-mono text-sm text-neutral-200">
+      <p className="mb-2 pr-24 text-xs text-neutral-500">{label}</p>
       <pre className="max-w-full overflow-x-auto whitespace-pre"><code>{snippet}</code></pre>
       <button
         type="button"
         onClick={handleCopy}
-        className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60"
+        className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-xs text-neutral-300 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/60"
       >
         {copied ? (
           <>

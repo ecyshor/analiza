@@ -59,49 +59,48 @@ params:
         url: https://app.analiza.dev
 
   hero:
-    badge: "🇪🇺 Proudly Hosted in the EU"
-    title: "Analytics that respect your users."
-    subtitle: "Simple, privacy-first, and lightning fast. Your data is 100% hosted and processed in the EU, ensuring effortless GDPR compliance without sacrificing insights."
+    title: "Website analytics without cookies, hosted in the EU"
+    subtitle: "Page views, sources and devices for your site, from a 1.3 KB script that sets no cookies. Data is stored and processed in Germany, so the analytics needs no consent banner."
     cta_primary:
       text: "Start for free"
       url: "https://app.analiza.dev"
     cta_secondary:
       text: "View source"
       url: "https://github.com/ecyshor/analiza"
-    note: "No credit card needed. Create your account and start right away; we only ask for payment details when you get close to your free limit."
+    note: "No credit card to start. We ask for payment details only when you get close to the free limit."
 
   features:
-    title: "Everything you need, nothing you don't."
-    subtitle: "Built from the ground up to be lightweight and respectful."
+    title: "What you get"
+    subtitle: "A small tracker, a clear dashboard, and data you can take with you"
     items:
-      - title: No Cookies
+      - title: No cookies
         icon: "cookie"
-        description: "We don't use cookies and we don't track users across devices. Your visitors' privacy is guaranteed."
-      - title: EU Hosted & GDPR Compliant
+        description: "The tracker sets no cookies, stores nothing in the browser and does not follow visitors across sites or devices."
+      - title: EU hosted and GDPR compliant
         icon: "shield"
-        description: "We guarantee that 100% of your data never leaves the European Union. Fully anonymized, strictly compliant, and with zero annoying cookie banners."
-      - title: Lightweight Tracker
+        description: "All data is stored and processed in the EU, on servers in Germany. Visitors are not identified, so the analytics needs no cookie banner."
+      - title: Lightweight tracker
         icon: "zap"
-        description: "Our tracking script is incredibly small, ensuring your website load times remain lightning fast."
-      - title: Open Source
+        description: "About 150 lines and 1.3 KB gzipped, so it adds next to nothing to your page load."
+      - title: Open source
         icon: "code"
-        description: "Verify our claims yourself. The code is open source and available for anyone to inspect."
-      - title: Your Data, Portable
+        description: "The tracker, API and dashboards are open source, so you can check what we say."
+      - title: Your data, portable
         icon: "download"
         description: "Request a full export of all your analytics data from the dashboard at any time, on every plan. Take it wherever you want — no lock-in."
-      - title: Self-Host If You Want
+      - title: Self-host if you want
         icon: "server"
         description: "Prefer to run it yourself? The whole stack is open source and runs with Docker Compose. Point the tracker at your own server with one attribute."
 
   dashboard:
-    title: "See it in action."
-    subtitle: "A live demo of the dashboard, plus this website's real visitor count."
+    title: "Live demo"
+    subtitle: "This site's own traffic, as Analiza reports it"
     # Crawlers can't read the iframe, so this text describes what the dashboard shows.
     description: "The embedded dashboard below shows what Analiza reports: unique visitors and page views over time, top pages and entry pages, top sources (referrers) and UTM campaigns, visitor countries, devices, browsers and operating systems, and session stats such as bounce rate, views per session and median session duration."
 
   install:
-    title: "Install in a minute."
-    subtitle: "One line in the head of your site, and you're done. No plugins, no cookies, no build step."
+    title: "Install with one line"
+    subtitle: "Add the script to the head of your site. No plugins, no cookies, no build step"
     snippet: '<script defer src="https://cdn.analiza.dev/analiza.js" tenant="YOUR-SITE-ID"></script>'
     platforms: "Works with WordPress, Shopify, Wix, Squarespace, Webflow, Ghost, Framer, Next.js, or any HTML site."
     note: "Page views, outbound links and downloads are tracked automatically. Mark your own buttons with data-analiza-click=\"name\" to track them as goals. See Tracking in the app."
@@ -110,7 +109,7 @@ params:
       url: "https://app.analiza.dev"
 
   pricing:
-    title: "Simple, transparent pricing."
+    title: "Pricing"
     subtitle: "Create an account and start right away, no credit card needed. We only ask for payment details when you get close to your free limit, and your data is always exportable."
     plans:
       - title: "Free"
@@ -120,8 +119,8 @@ params:
         features:
           - "Up to 100k events / year"
           - "No payment details needed"
-          - "100% data ownership & export"
-          - "Community Support"
+          - "Full data export"
+          - "Community support"
         cta: "Start for free"
         url: "https://app.analiza.dev"
         highlight: false
@@ -132,8 +131,8 @@ params:
         unitText: "year"
         features:
           - "Up to 1M events / year"
-          - "100% data ownership & export"
-          - "Email Support"
+          - "Full data export"
+          - "Email support"
         cta: "Choose Standard"
         url: "https://app.analiza.dev"
         highlight: true
@@ -144,15 +143,15 @@ params:
         unitText: "additional million events"
         features:
           - "Pay as you grow"
-          - "100% data ownership & export"
-          - "Priority Support"
+          - "Full data export"
+          - "Priority support"
         cta: "Contact us"
         url: "mailto:support@analiza.dev"
         highlight: false
 
   faq:
-    title: "Frequently asked questions."
-    subtitle: "Short answers to what people (and their AI assistants) ask us most."
+    title: "Frequently asked questions"
+    subtitle: "Short answers to what people (and their AI assistants) ask us most"
     items:
       - question: "What is Analiza?"
         answer: "Analiza is a lightweight, privacy-first web analytics tool. It gives you the essentials — visitors, page views, top pages and referrers — without cookies, fingerprinting or cross-site tracking."

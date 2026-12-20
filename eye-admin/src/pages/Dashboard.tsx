@@ -33,8 +33,8 @@ export function Dashboard() {
 
   const header = (
     <div>
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-100">Dashboard</h1>
-      <p className="mt-1 text-sm text-slate-400">Traffic overview across your domains.</p>
+      <h1 className="text-2xl font-semibold text-neutral-100">Dashboard</h1>
+      <p className="mt-1 text-sm text-neutral-400">Traffic overview across your domains.</p>
     </div>
   )
 
@@ -69,7 +69,7 @@ export function Dashboard() {
           <p>Couldn’t load your domains: {domainsError.message}</p>
         </div>
       )}
-      <div className="relative min-h-[600px] flex-1 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60">
+      <div className="relative min-h-[600px] flex-1 overflow-hidden rounded-xl border border-white/10 bg-[#19191B]">
         {metabaseToken && (
           <iframe
             title="Analytics"
@@ -81,10 +81,10 @@ export function Dashboard() {
           />
         )}
         {(!metabaseToken || !iframeLoaded) && (
-          <div className="absolute inset-0 flex items-center justify-center bg-slate-900/60">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#19191B]">
             <div className="flex flex-col items-center gap-3">
-              <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-violet-500" />
-              <p className="text-sm text-slate-400">Loading dashboard…</p>
+              <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-accent-500" />
+              <p className="text-sm text-neutral-400">Loading dashboard…</p>
             </div>
           </div>
         )}

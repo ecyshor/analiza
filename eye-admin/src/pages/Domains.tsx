@@ -52,8 +52,8 @@ export function Domains() {
   return (
     <div className="max-w-5xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-100">Domains</h1>
-        <p className="mt-1 text-sm text-slate-400">Add the websites you want to track.</p>
+        <h1 className="text-2xl font-semibold text-neutral-100">Domains</h1>
+        <p className="mt-1 text-sm text-neutral-400">Add the websites you want to track.</p>
       </div>
 
       {(queryError || deleteError) && (
@@ -63,22 +63,22 @@ export function Domains() {
         </div>
       )}
 
-      <div className="rounded-xl border border-white/10 bg-slate-900/60 p-5">
+      <div className="rounded-xl border border-white/10 bg-[#19191B] p-5">
         <AddDomainForm mutation={addMutation} />
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-slate-900/60 px-6 py-10 text-sm text-slate-500">
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/10 border-t-violet-500" />
+        <div className="flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-[#19191B] px-6 py-10 text-sm text-neutral-500">
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/10 border-t-accent-500" />
           Loading domains…
         </div>
       ) : !domains || domains.length === 0 ? (
         <GettingStarted domains={domains ?? []} showAddForm={false} />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-white/10 bg-slate-900/60">
+        <div className="overflow-hidden rounded-xl border border-white/10 bg-[#19191B]">
           <div className="overflow-x-auto">
             <table className="w-full min-w-full table-fixed">
-              <thead className="bg-white/5 text-xs text-slate-400">
+              <thead className="bg-white/5 text-xs text-neutral-400">
                 <tr>
                   <th className="w-[60%] px-6 py-3 text-left font-medium sm:w-[70%]">Domain</th>
                   <th className="w-[40%] px-6 py-3 text-right font-medium sm:w-[30%]">Actions</th>
@@ -88,16 +88,16 @@ export function Domains() {
                 {domains.map((domain) => (
                   <React.Fragment key={domain.id}>
                     <tr className="transition-colors hover:bg-white/[0.02]">
-                      <td className="max-w-0 px-6 py-4 text-sm font-medium text-slate-100">
+                      <td className="max-w-0 px-6 py-4 text-sm font-medium text-neutral-100">
                         <span className="flex items-center gap-2">
-                          <Globe className="h-4 w-4 flex-shrink-0 text-slate-500" />
+                          <Globe className="h-4 w-4 flex-shrink-0 text-neutral-500" />
                           <span className="truncate">{domain.domain}</span>
                         </span>
                       </td>
                       <td className="px-6 py-4 text-right text-sm">
                         {confirmDeleteId === domain.id ? (
                           <div className="flex flex-wrap items-center justify-end gap-2">
-                            <span className="text-xs text-slate-400">
+                            <span className="text-xs text-neutral-400">
                               Delete {domain.domain}? Tracking stops immediately; stats already collected are kept.
                             </span>
                             <button
@@ -110,7 +110,7 @@ export function Domains() {
                             </button>
                             <button
                               onClick={() => setConfirmDeleteId(null)}
-                              className="rounded-md border border-white/10 px-2 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60"
+                              className="rounded-md border border-white/10 px-2 py-1 text-xs text-neutral-300 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/60"
                             >
                               Cancel
                             </button>
@@ -121,7 +121,7 @@ export function Domains() {
                               onClick={() =>
                                 setExpandedDomain(expandedDomain === domain.id ? null : (domain.id as string))
                               }
-                              className="inline-flex items-center gap-1.5 rounded text-violet-400 transition-colors hover:text-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60"
+                              className="inline-flex items-center gap-1.5 rounded text-accent-400 transition-colors hover:text-accent-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/60"
                               aria-label={`Install snippet for ${domain.domain}`}
                               aria-expanded={expandedDomain === domain.id}
                             >
@@ -141,7 +141,7 @@ export function Domains() {
                       </td>
                     </tr>
                     {expandedDomain === domain.id && (
-                      <tr className="bg-slate-950/40">
+                      <tr className="bg-[#0F0F10]">
                         <td colSpan={2} className="px-6 py-4">
                           <div className="min-w-0 max-w-full space-y-4">
                             <SnippetBlock tenantId={domain.tenant_id} />
@@ -149,7 +149,7 @@ export function Domains() {
                             <p className="text-sm">
                               <Link
                                 to="/tracking"
-                                className="text-violet-400 underline-offset-2 transition-colors hover:text-violet-300 hover:underline"
+                                className="text-accent-400 underline-offset-2 transition-colors hover:text-accent-300 hover:underline"
                               >
                                 What gets tracked &amp; click goals →
                               </Link>
