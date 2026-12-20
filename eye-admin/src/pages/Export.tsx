@@ -91,7 +91,7 @@ export function Export() {
           <button
             type="submit"
             disabled={createMutation.isPending}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/60 disabled:opacity-50 sm:mt-7"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-[#141415] transition-colors hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/60 disabled:opacity-50 sm:mt-7"
           >
             <Download className="h-4 w-4" />
             {createMutation.isPending ? 'Requesting…' : 'Request export'}

@@ -4,10 +4,10 @@
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --color-accent-300: #b4c2f5;
-  --color-accent-400: #8fa3f0;
-  --color-accent-500: #3355d6;
-  --color-accent-600: #2947bc;
+  --color-accent-300: #f4936b;
+  --color-accent-400: #f07a4a;
+  --color-accent-500: #eb5e28;
+  --color-accent-600: #d9531f;
 }
 
 :root {

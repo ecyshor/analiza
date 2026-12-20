@@ -21,8 +21,8 @@ Marketing site for analiza.dev.
   `layouts/_default/baseof.html` from the same params
 - `static/robots.txt` explicitly allows AI/search crawlers; `enableRobotsTXT` is false
   so Hugo doesn't generate a duplicate
-- Social preview image: `static/images/og-image.png` (1200x630) is rendered from
-  `scripts/og-image.svg`:
-  `nix shell nixpkgs#librsvg -c rsvg-convert -w 1200 -h 630 -o static/images/og-image.png scripts/og-image.svg`
+- Social preview image and all brand PNGs (favicons, app icons, og-image) are rendered
+  from the orange target mark by `scripts/render-brand-assets.mjs` (uses the Playwright
+  in `eye-admin/node_modules`): `node landing/scripts/render-brand-assets.mjs`
 - `static/_redirects` redirects `www` to the apex domain; unknown URLs get the real
   `404.html` (noindex) instead of a soft 404

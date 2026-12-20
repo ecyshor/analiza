@@ -44,7 +44,7 @@ export function Layout() {
                 className="h-9 w-9 rounded-full ring-1 ring-white/10"
               />
             ) : (
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-500/20 text-sm font-semibold text-accent-300 ring-1 ring-white/10">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-sm font-semibold text-neutral-200 ring-1 ring-white/10">
                 {(user?.name || user?.email || '?').charAt(0).toUpperCase()}
               </div>
             )}

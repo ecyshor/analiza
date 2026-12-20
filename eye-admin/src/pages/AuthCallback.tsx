@@ -25,7 +25,7 @@ export function AuthCallback() {
           <button
             type="button"
             onClick={() => loginWithRedirect({ appState: { returnTo: '/' } })}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/60"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-500 px-4 py-2 text-sm font-medium text-[#141415] transition-colors hover:bg-accent-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500/60"
           >
             Try again
           </button>

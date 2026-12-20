@@ -134,6 +134,7 @@
     {{ end }}
     <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
     <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ "images/logos/svg/mark.svg" | relURL }}">
     <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
     
     <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
